@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  vm_bot:
+    build: .
+    container_name: vm_bot
+    restart: unless-stopped
+    volumes:
+      - ./key.pem:/app/key.pem
+      - ./config.ini:/app/config.ini:ro
+    command: >
+      sh -c "
+        chmod 600 /app/key.pem &&
+        python3 vm_bot.py
+      "
